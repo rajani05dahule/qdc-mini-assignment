@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common';
 
-export type GarmentStatus = 'received' | 'in_cleaning' | 'ready' | 'delivered';
+export type GarmentStatus =
+  | 'received'
+  | 'in_cleaning'
+  | 'ready'
+  | 'delivered';
 
 export interface Garment {
   id: string;
@@ -22,8 +26,16 @@ const ORDERS: Order[] = [
     customerName: 'Alice Johnson',
     createdAt: new Date().toISOString(),
     garments: [
-      { id: 'G-1', description: 'Blue Shirt', status: 'received' },
-      { id: 'G-2', description: 'Black Trousers', status: 'in_cleaning' },
+      {
+        id: 'G-1',
+        description: 'Blue Shirt',
+        status: 'received',
+      },
+      {
+        id: 'G-2',
+        description: 'Black Trousers',
+        status: 'in_cleaning',
+      },
     ],
   },
   {
@@ -31,7 +43,11 @@ const ORDERS: Order[] = [
     customerName: 'Bob Singh',
     createdAt: new Date().toISOString(),
     garments: [
-      { id: 'G-3', description: 'Wedding Gown', status: 'ready' },
+      {
+        id: 'G-3',
+        description: 'Wedding Gown',
+        status: 'ready',
+      },
     ],
   },
 ];
@@ -46,5 +62,15 @@ export class OrdersService {
     return ORDERS.find((o) => o.id === id);
   }
 
-  // NOTE: You will add more methods here in the implementation tasks.
+  getGarmentStatusSummary(): { [status: string]: number } {
+    const summary: { [status: string]: number } = {};
+
+    for (const order of ORDERS) {
+      for (const garment of order.garments) {
+        summary[garment.status] = (summary[garment.status] || 0) + 1;
+      }
+    }
+
+    return summary;
+  }
 }
